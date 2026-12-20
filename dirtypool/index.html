@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dirty Pool Clock Eye Motor Update</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.5;
+      color: #222;
+    }
+    h1 { margin-bottom: 4px; }
+    .version { color: #666; margin-top: 0; }
+    ol li { margin-bottom: 8px; }
+    .update-button {
+      font-size: 1.2em;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 6px;
+      background: #1a6d3c;
+      color: #fff;
+      cursor: pointer;
+    }
+    .update-button:hover { background: #145530; }
+    .notice {
+      padding: 12px 16px;
+      border-radius: 6px;
+      background: #fff4e5;
+      border: 1px solid #f0c27b;
+    }
+    .help { color: #555; font-size: 0.95em; }
+  </style>
+</head>
+<body>
+  <h1>Dirty Pool Clock Eye Motor Update</h1>
+  <p class="version">Version <span id="version"></span></p>
+
+  <ol>
+    <li>Use <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on a Windows, Mac or Linux computer.</li>
+    <li>Connect the clock to the computer with a USB data cable.</li>
+    <li>Click <strong>Update clock</strong>, pick the clock's port in the list (usually named
+      <em>USB JTAG/serial debug unit</em>) and click <strong>Connect</strong>.</li>
+    <li>Click <strong>Install Update</strong> and keep the cable connected until the update reports it is done (about a minute).</li>
+  </ol>
+
+  <esp-web-install-button manifest="manifest.json">
+    <button slot="activate" class="update-button">Update clock</button>
+    <div slot="unsupported" class="notice">
+      This browser can't update the clock. Please open this page in Google Chrome or Microsoft Edge on a computer.
+    </div>
+    <div slot="not-allowed" class="notice">
+      The update only works when this page is opened over a secure (https://) connection.
+    </div>
+  </esp-web-install-button>
+
+  <h3>If the clock doesn't show up or won't connect</h3>
+  <ul class="help">
+    <li>Try another USB cable. Some cables only charge and don't carry data.</li>
+    <li>Close any other program that may be using the clock's port.</li>
+    <li>Unplug the clock, plug it back in and try again.</li>
+  </ul>
+
+  <script>
+    // Unique URL on every visit so browsers never reuse a cached manifest.
+    const manifestUrl = "manifest.json?t=" + Date.now();
+    document.querySelector("esp-web-install-button").setAttribute("manifest", manifestUrl);
+
+    fetch(manifestUrl)
+      .then((r) => r.json())
+      .then((m) => { document.getElementById("version").textContent = m.version; })
+      .catch(() => {});
+  </script>
+</body>
+</html>
